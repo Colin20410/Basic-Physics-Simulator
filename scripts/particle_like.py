@@ -21,13 +21,18 @@ class ParticleLike:
                 self.net_force.vector += i.vector
 
     def update_acceleration(self):
-        pass
         from .forces import Force, NetForce
         self.acceleration = self.net_force.second_law(self.mass)
-        
-  
+
+    def update_velocity(self, time_step):
+        self.velocity = self.acceleration * time_step
+
+    def update_position(self, time_step):
+        self.position = self.velocity * time_step
+ 
     def boost(self, x: float, y: float, z: float):
         self.velocity.vector[0,0] = x
         self.velocity.vector[0,1] = y
         self.velocity.vector[0,2] = z
+
 
