@@ -19,6 +19,7 @@ class ParticleLike:
         for i in self.force_list:
             if type(i) == Force:
                 self.net_force.vector += i.vector
+        self.update_acceleration()
 
     def update_acceleration(self):
         from .forces import Force, NetForce
