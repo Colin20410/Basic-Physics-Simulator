@@ -26,14 +26,15 @@ class ParticleLike:
         self.acceleration = self.net_force.second_law(self.mass)
 
     def update_velocity(self, time_step):
-        self.velocity = self.acceleration * time_step
-
+        self.velocity = self.boost(self.velocity, self.acceleration, time_step)
+        
     def update_position(self, time_step):
-        self.position = self.velocity * time_step
+        self.position = self.boost(self.position, self.velocity, time_step)
  
-    def boost(self, x: float, y: float, z: float):
-        self.velocity.vector[0,0] = x
-        self.velocity.vector[0,1] = y
-        self.velocity.vector[0,2] = z
+    def boost(self, vec: Vector, tool_vec: Vector, factor: float):
+        temp = tool_vec
+        temp = temp * factor
+        vec = vec + temp
+        return vec
 
 
